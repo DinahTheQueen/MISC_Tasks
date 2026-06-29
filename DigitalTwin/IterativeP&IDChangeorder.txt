@@ -1,0 +1,248 @@
+# Tennessee Eastman Digital Twin - Caveman Skill
+
+## Big Idea
+
+Plant do thing.
+
+Operator change thing.
+
+Plant should react.
+
+We check if plant react like expected.
+
+If not, something wrong.
+
+---
+
+## Flow
+
+Operator Change
+
+↓
+
+Expected Sequence
+
+↓
+
+Expected Instrument Response
+
+↓
+
+Digital Twin Prediction
+
+↓
+
+Actual Plant Response
+
+↓
+
+Drift Score
+
+↓
+
+Root Cause Suggestion
+
+---
+
+## Example
+
+Operator changes:
+
+Feed A Valve
+
+50% → 55%
+
+Expected:
+
+* Feed A Flow +10%
+* Reactor Pressure +3%
+* Separator Level +1%
+* Production +2%
+
+Actual:
+
+* Feed A Flow +10%
+* Reactor Pressure +1%
+* Separator Level 0%
+* Production +1%
+
+Drift:
+
+* Reactor Pressure = 66% mismatch
+* Separator Level = 100% mismatch
+
+System should highlight mismatch in red.
+
+---
+
+## Core Concept
+
+Do NOT treat TEP faults as anomaly detection.
+
+Treat faults as:
+
+Expected Response
+
+VS
+
+Actual Response
+
+Question:
+
+Did plant do what control narrative said it should do?
+
+---
+
+## Build Control Narrative Verification Engine
+
+System stores:
+
+* Setpoint Change
+* Expected Instrument Changes
+* Expected Process Changes
+* Expected End State
+
+System compares:
+
+* Actual Instrument Changes
+* Actual Process Changes
+* Actual End State
+
+Calculate:
+
+Drift Score
+
+0 = Perfect Match
+
+100 = Complete Failure
+
+---
+
+## Root Cause Engine
+
+When drift exists, suggest:
+
+* Valve Stiction
+* Compressor Degradation
+* Pump Degradation
+* Sensor Drift
+* Control Loop Tuning Issue
+* Process Fault
+* Model Error
+* Operator Override
+
+Show confidence score.
+
+Example:
+
+Valve Stiction: 78%
+
+Sensor Drift: 15%
+
+Model Error: 7%
+
+---
+
+## Dashboard Sections
+
+### P&ID
+
+Show:
+
+* Reactor
+* Condenser
+* Separator
+* Compressor
+* Stripper
+
+Show live values on equipment.
+
+---
+
+### Operator Actions
+
+Show:
+
+* Timestamp
+* Variable Changed
+* Old Value
+* New Value
+
+---
+
+### Expected Sequence
+
+Show:
+
+Step 1
+
+Step 2
+
+Step 3
+
+Step 4
+
+---
+
+### Actual Sequence
+
+Show what actually happened.
+
+---
+
+### Sequence Verification
+
+Columns:
+
+* Step
+* Expected
+* Actual
+* Status
+* Drift
+* Timestamp
+
+---
+
+### Digital Twin
+
+Predict:
+
+* Reactor Pressure
+* Reactor Temperature
+* Separator Level
+* Product Rate
+
+Show:
+
+Predicted
+
+Actual
+
+Error
+
+---
+
+### Drift Dashboard
+
+Show:
+
+* Current Drift Score
+* Worst Variable
+* Highest Error
+* Trend Over Time
+
+---
+
+## Goal
+
+Build system that answers:
+
+Operator changed thing.
+
+Plant should do thing.
+
+Did plant actually do thing?
+
+If no:
+
+Why?
